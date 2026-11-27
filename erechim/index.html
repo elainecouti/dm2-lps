@@ -22,14 +22,16 @@ padding:12px 20px;border-radius:24px;font-weight:600}p{color:var(--mut);margin:4
 <script>
 // Link da bio do Instagram e dos posts do Google de Erechim (robô clientes/erechim/postagens).
 // ?c= define a origem que vai como código na 1ª mensagem (é o que chega ao ZapClinic):
-//   sem c ou c=BIO1 -> bio do Instagram · c=GM<id> -> post <id> no Google Meu Negócio.
+//   sem c ou c=BIO1 -> bio do Instagram · c=FB1 -> site da página do Facebook ·
+//   c=GM<id> -> post <id> no Google Meu Negócio.
 // O clique é contado no log do servidor da Seven (c.gif) antes de seguir para o WhatsApp.
 (function () {
   var NUMERO = "555491630329"; // WhatsApp do ZapClinic de Erechim (wa_sender_id, 27/11/2026)
   var q = new URLSearchParams(location.search);
   var c = (q.get("c") || "BIO1").toUpperCase();
-  if (!/^(BIO1|GM\d{1,5}|QR\d{1,3}|PC\d{1,3})$/.test(c)) c = "BIO1";
-  var origem = c.indexOf("GM") === 0 ? "no Google" : c === "BIO1" ? "pelo Instagram" : "";
+  if (!/^(BIO1|FB1|GM\d{1,5}|QR\d{1,3}|PC\d{1,3})$/.test(c)) c = "BIO1";
+  var origem = c.indexOf("GM") === 0 ? "no Google" : c === "BIO1" ? "pelo Instagram" :
+               c === "FB1" ? "pelo Facebook" : "";
   var texto = "Olá! Vi a Doutor DM2 Erechim" + (origem ? " " + origem : "") +
               " e quero agendar minha avaliação. [" + c + "]";
   var url = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(texto);
